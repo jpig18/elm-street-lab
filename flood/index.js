@@ -2,7 +2,7 @@
 import { Block, loadBlock, openStreet } from 'https://openstreet3d.org/lib/openstreet3d.js';
 import { shell, load } from '../common/shell.js';
 
-const NAMES = { map10: 'National map', map1: 'Federal 1 m map', scan: 'Street scan' };
+const NAMES = { map10: 'National map', map1: 'Federal 1 m map', scan: 'LiDAR scan' };
 const phone = innerWidth < 700, film = new URLSearchParams(location.search).has('film');
 const info = await load('results/water.json'), { n, step, side, grounds, minutes } = info, N = n * n, T = minutes.length;
 const water = fetch('results/water.bin.gz').then(async r => { if (!r.ok) throw Error('The water did not load.'); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); });
@@ -22,10 +22,11 @@ async function clear() {
 }
 const { abs } = Math;
 const ui = await shell({
-  title: 'Where the Rain Goes', lead: 'The same cloudburst on the same street. First on the national elevation map, with a height every 10 metres. Then on a street scan that can see the curbs.',
+  title: 'Where the Rain Goes', lead: 'The same cloudburst, twice: on the national elevation map, with a height every 10 metres, and on a LiDAR point cloud that can see the curbs.',
   note: 'A simulation, not a measurement or a forecast. Storm drains are left out in every version. Trees and traffic are hidden so you can see the ground. <a href="https://github.com/jpig18/elm-street-lab/tree/main/flood">How it works</a>. Water: <a href="https://github.com/anuga-community/anuga_core">ANUGA</a>.',
   open: async canvas => openStreet(canvas, { block: await clear(), target: 0, size: .8, fov: 40 }),
 });
+if (!new URLSearchParams(location.search).has('film')) document.querySelector('main').append(Object.assign(document.createElement('div'), { id: 'lidar', textContent: 'LiDAR point cloud of Davis Square' }));
 const { street, state } = ui, { THREE, scene, camera, renderer, block, points } = street, night = points.material.uniforms.night;
 night.value = .5; points.material.uniforms.lift.value = .86; points.material.vertexShader = points.material.vertexShader.replace('1.2,14.', '1.2,9.');                                     // an overcast evening
 
@@ -99,16 +100,16 @@ const pinned = document.createElement('div'); let spot = null;
 const pin = new THREE.Mesh(new THREE.ConeGeometry(.42, 1.7, 24).rotateX(-Math.PI / 2).translate(0, 0, .95), new THREE.MeshBasicMaterial({ color: 0xff4d3d })); pin.visible = false; pin.renderOrder = 60; scene.add(pin);
 const clockText = t => `${Math.round(t)} min`, clockLabel = words => { const b = document.querySelector('.slide b'); if (b) b.textContent = words; };
 const pick = v => { state.show = v; if (v === 'gap') { u.gap.value = 1; playing = false; play.textContent = 'Play the storm'; clockLabel('Worst moment'); ui.dots([['#2173c7', 'Both flood'], ['#db1f54', 'The map misses it'], ['#fab829', 'Only on the map']]); } else { u.gap.value = 0; clockLabel(clockText(now)); if (v === 'scan') { pair = [pair[blendTo], 'scan']; u.blend.value = 0; blendTo = 1; } else { pair = [v, 'scan']; u.blend.value = 1; blendTo = 0; } if (film) u.blend.value = blendTo; paint(); ui.legend([[92, 104, 118], [60, 130, 180], [16, 96, 156], [5, 51, 117]], 'Wet', 'Over 25 cm deep'); } talk(); };
-const choose = ui.choose('show', [['map10', 'National map'], ['map1', '1 m map'], ['scan', 'Street scan'], ['gap', 'Difference']], pick, 'scan');
+const choose = ui.choose('show', [['map10', 'National map'], ['map1', '1 m map'], ['scan', 'LiDAR scan'], ['gap', 'Difference']], pick, 'scan');
 const slide = ui.slide('time', 'Minutes into the storm', { min: 0, max: 60, step: .5, value: 0, show: clockText }, v => { setTime(v); if (state.show === 'gap') choose('scan'); talk(); });
 const play = ui.button('Pause', () => { playing = !playing; if (playing && now >= 60) slide(0); if (playing && state.show === 'gap') choose('scan'); play.textContent = playing ? 'Pause' : 'Play the storm'; });
 ui.say.after(pinned);
 function talk() {
-  if (!spot) { pinned.innerHTML = ''; ui.say.textContent = state.show === 'gap' ? `The national map misses ${Math.round(C.missed_pct)}% of the ground that floods on the street scan. ${Math.round(C.false_pct)}% of the flooding it does show lands on ground that stays drier.` : `${info.rain_mm} mm of rain in an hour. Click the street to see how deep it gets.`; return; }
+  if (!spot) { pinned.innerHTML = ''; ui.say.textContent = state.show === 'gap' ? `The national map misses ${Math.round(C.missed_pct)}% of the ground that floods on the LiDAR scan. ${Math.round(C.false_pct)}% of the flooding it does show lands on ground that stays drier.` : `${info.rain_mm} mm of rain in an hour. Click the street to see how deep it gets.`; return; }
   const c = spot, d = grounds.map((_, g) => top(g)[c] * .2), where = (kind[c] & 3) === 2 ? 'sidewalk' : 'road';
-  const worst = v => v < .5 ? 'stays dry' : `gets ${cm(v)} deep`; ui.say.textContent = `At the worst moment this bit of ${where} ${worst(d[id('map10')])} on the national map, and ${worst(d[id('scan')])} on the street scan.`;
+  const worst = v => v < .5 ? 'stays dry' : `gets ${cm(v)} deep`; ui.say.textContent = `At the worst moment this bit of ${where} ${worst(d[id('map10')])} on the national map, and ${worst(d[id('scan')])} on the LiDAR scan.`;
   const most = Math.max(8, ...d) * 1.12, X = t => 26 + t / 60 * 250, Y = v => 84 - v / most * 74, line = g => 'M' + minutes.map((t, i) => `${X(t).toFixed(1)},${Y(at(id(g), i)[c] * .2).toFixed(1)}`).join('L');
-  pinned.innerHTML = `<svg class="chart" viewBox="0 0 284 116" role="img" aria-label="Depth through the storm"><line x1="26" x2="276" y1="84" y2="84"/><line x1="26" x2="276" y1="${Y(5)}" y2="${Y(5)}" stroke-dasharray="3 3"/><text x="0" y="${Y(5) + 4}">5 cm</text><line class="now" x1="${X(now)}" x2="${X(now)}" y1="8" y2="84"/><path d="${line('map10')}" stroke="#e08a00"/><path d="${line('scan')}" stroke="#1766c2"/><text x="26" y="98">0 min</text><text x="276" y="98" text-anchor="end">60 min</text><circle cx="30" cy="110" r="4" fill="#e08a00"/><text x="38" y="114">National map</text><circle cx="126" cy="110" r="4" fill="#1766c2"/><text x="134" y="114">Street scan</text></svg>`;
+  pinned.innerHTML = `<svg class="chart" viewBox="0 0 284 116" role="img" aria-label="Depth through the storm"><line x1="26" x2="276" y1="84" y2="84"/><line x1="26" x2="276" y1="${Y(5)}" y2="${Y(5)}" stroke-dasharray="3 3"/><text x="0" y="${Y(5) + 4}">5 cm</text><line class="now" x1="${X(now)}" x2="${X(now)}" y1="8" y2="84"/><path d="${line('map10')}" stroke="#e08a00"/><path d="${line('scan')}" stroke="#1766c2"/><text x="26" y="98">0 min</text><text x="276" y="98" text-anchor="end">60 min</text><circle cx="30" cy="110" r="4" fill="#e08a00"/><text x="38" y="114">National map</text><circle cx="126" cy="110" r="4" fill="#1766c2"/><text x="134" y="114">LiDAR scan</text></svg>`;
 }
 street.onClick(p => { const c = cell(p.x, p.y); if (c < 0 || !kind[c] || p.z > ground[c] / 1000 + 1.2) return; spot = c; pin.position.set(p.x, p.y, ground[c] / 1000 + .05); pin.visible = true; talk(); });
 
@@ -127,9 +128,9 @@ window.flood = { ui, u, choose, slide, setTime, camera, controls: street.control
 // ---- The film. Everything moves by the shot's own clock, so every frame can be made again.
 const ground2 = (a, b, blend = 1, split = -1, gap = 0) => () => { pair = [a, b]; u.blend.value = blend; u.split.value = split; u.gap.value = gap; pin.visible = false; }, storm = (from, to, base) => (k, t) => { clock = base + t; setTime(from + (to - from) * k); }, slowly = v => v * v * (3 - 2 * v), P = v => Math.round(v);
 ui.ready([
-  { s: 5, eye: [[-24, -72, 50], [-14, -64, 42]], look: [[6, -8, 0], [9, -10, 0]], badge: 'National map', caption: 'A cloudburst over Davis Square. The national map has a ground height every 10 metres, and no curbs.', start: ground2('map10', 'scan', 0), at: storm(6, 31, 0) },
-  { s: 5, eye: [[-14, -64, 42], [-6, -58, 36]], look: [[9, -10, 0], [12, -10, 0]], badge: 'Street scan', caption: 'The same rain on a street scan. Now the curbs hold the water, and it collects.', start: ground2('map10', 'scan', 1), at: storm(6, 31, 10) },
-  { s: 5, eye: [[1, 1, 4.6], [9, -3, 4.2]], look: [[38, -15, 0], [40, -17, 0]], badge: 'Street scan', caption: "A curb is about 15 cm tall. The national map can't show it.", start: ground2('map10', 'scan', 1), at: storm(27, 32, 20) },
-  { s: 5, eye: [[6, -24, 66], [8, -22, 62]], look: [[9, -6, 0], [10, -5, 0]], badge: 'Left: national map. Right: street scan', caption: 'Same storm, same street, same minute.', start: ground2('map10', 'scan', 1, 1.02), at(k, t) { clock = 30 + t; setTime(31); u.split.value = 1.02 - 1.04 * slowly(Math.min(1, Math.max(0, (k - .06) / .8))); } },
-  { s: 5, eye: [[8, -22, 62], [0, -48, 50]], look: [[10, -5, 0], [9, -8, 0]], badge: 'Red: the national map misses it', caption: `The national map misses ${P(C.missed_pct)}% of the ground that floods on the street scan.`, start: ground2('map10', 'scan', 1), at(k, t) { clock = 40 + t; setTime(31); u.gap.value = slowly(Math.min(1, t / 1.2)); } },
+  { s: 5, eye: [[-24, -72, 50], [-14, -64, 42]], look: [[6, -8, 0], [9, -10, 0]], badge: 'National map', caption: 'Davis Square as a LiDAR point cloud, in a cloudburst. First, the water on the national map: a height every 10 metres, and no curbs.', start: ground2('map10', 'scan', 0), at: storm(6, 31, 0) },
+  { s: 5, eye: [[-14, -64, 42], [-6, -58, 36]], look: [[9, -10, 0], [12, -10, 0]], badge: 'LiDAR point cloud', caption: 'The same rain on the LiDAR point cloud. Now the curbs hold the water, and it collects.', start: ground2('map10', 'scan', 1), at: storm(6, 31, 10) },
+  { s: 5, eye: [[1, 1, 4.6], [9, -3, 4.2]], look: [[38, -15, 0], [40, -17, 0]], badge: 'LiDAR point cloud', caption: "A curb is about 15 cm tall. The national map can't show it.", start: ground2('map10', 'scan', 1), at: storm(27, 32, 20) },
+  { s: 5, eye: [[6, -24, 66], [8, -22, 62]], look: [[9, -6, 0], [10, -5, 0]], badge: 'Left: national map. Right: LiDAR point cloud', caption: 'Same storm, same street, same minute.', start: ground2('map10', 'scan', 1, 1.02), at(k, t) { clock = 30 + t; setTime(31); u.split.value = 1.02 - 1.04 * slowly(Math.min(1, Math.max(0, (k - .06) / .8))); } },
+  { s: 5, eye: [[8, -22, 62], [0, -48, 50]], look: [[10, -5, 0], [9, -8, 0]], badge: 'Red: the national map misses it', caption: `The national map misses ${P(C.missed_pct)}% of the ground that floods on the LiDAR scan.`, start: ground2('map10', 'scan', 1), at(k, t) { clock = 40 + t; setTime(31); u.gap.value = slowly(Math.min(1, t / 1.2)); } },
 ]);

@@ -1,6 +1,6 @@
 # Where the Rain Goes
 
-**A curb is about 15 cm tall, and it steers the water. The national elevation map has one ground height every 10 metres. So I ran the same cloudburst over Davis Square twice: once on that map, and once on a street scan that has the curbs. The map misses 83% of the ground that floods on the scan.**
+**A curb is about 15 cm tall, and it steers the water. The national elevation map has one ground height every 10 metres. So I ran the same cloudburst over Davis Square twice: once on that map, and once on a LiDAR point cloud of the street, which has the curbs. The map misses 83% of the ground that floods on the LiDAR.**
 
 "Floods" means 5 cm of water or more at the worst moment. The storm is the kind that comes about once in 10 years: 43 mm of rain in an hour. It's a simulation. Nobody measured the water.
 
@@ -8,19 +8,19 @@
 
 By [John Pignato](https://github.com/jpig18), on [OpenStreet3D](https://openstreet3d.org) and [ANUGA](https://github.com/anuga-community/anuga_core), the open source flood engine from Geoscience Australia and the Australian National University.
 
-![Simulated flooding in Davis Square on the national map, on the street scan, and the gap between them](media/chart.png)
+![Simulated flooding in Davis Square on the national map, on the LiDAR point cloud, and the gap between them](media/chart.png)
 
 ## What I found
 
-| Ground | Floods | Of what floods on the scan, this map misses | Of what this map floods, stays drier on the scan |
+| Ground | Floods | Of what floods on the LiDAR scan, this map misses | Of what this map floods, stays drier on the LiDAR scan |
 | --- | --- | --- | --- |
 | National map, about 10 m | 375 m² | **83%** | 57% |
 | Federal 1 m map | 831 m² | 31% | 24% |
-| Street scan | 914 m² | | |
+| LiDAR point cloud | 914 m² | | |
 
 - **The best federal map does far better.** At 1 m, the curbs are blurred but still there, and it misses 31%. If your town has a 1 m map, use it.
-- **The two still part ways where it matters most.** On the sidewalk, the 1 m map misses 41% of what floods on the scan. In water 10 cm or deeper, it misses 49%.
-- **On the national map the water isn't held by curbs.** 181 m² of road floods, against 703 m² on the scan, where it runs along the gutters and collects against the curb.
+- **The two still part ways where it matters most.** On the sidewalk, the 1 m map misses 41% of what floods on the LiDAR scan. In water 10 cm or deeper, it misses 49%.
+- **On the national map the water isn't held by curbs.** 181 m² of road floods, against 703 m² on the LiDAR scan, where it runs along the gutters and collects against the curb.
 - **The national map's deepest pond is false.** It is the stairwell of the Davis T station, smeared across the plaza.
 - **The difference is in the fine detail.** I blurred the scan itself to 10 m, and it misses 84%, about the same as the national map. Then I added the scan's fine shape to the national map. The miss drops to 14%, though that version floods more ground than the scan does.
 - **At 1 m, blur is only part of it.** The scan blurred to 1 m misses 11%, against 31% for the federal 1 m map. The rest is something else about that map. It is from a 2021 survey and the scan is from 2025, and I haven't worked out how much of it is the street changing.
@@ -44,7 +44,7 @@ For scale, here is how much the scan disagrees with itself:
 | Noise | Misses |
 | --- | --- |
 | Half of the scan's points against the other half | 9% |
-| Finer mesh, street scan | 8% |
+| Finer mesh, LiDAR scan | 8% |
 | Finer mesh, national map | 6% |
 | Gaps filled from the 1 m map instead | 5% |
 
@@ -58,7 +58,7 @@ A map of where rain collects is only as good as the ground under it. On a street
 - **Curbs change the flood.** A study in Alcester, England, found that going from 1 m to 10 cm ground "significantly affects modelled water depth, extent, arrival time and velocity", because "road cambers and street kerbs" show up better. ([Ozdemir et al., 2013](https://doi.org/10.5194/hess-17-4015-2013))
 - **10 m is the national standard.** Authors from NOAA call it "the current standard resolution" of the seamless national data. For rivers they found "no significant overall effect" on flood extent between 3 and 20 m. A street is a different problem. ([Aristizabal et al., 2024](https://doi.org/10.5194/hess-28-1287-2024))
 
-I'm not the first to flood a scanned street. This scan is free to download, and so is every step here.
+I'm not the first to flood a laser-scanned street. This point cloud is free to download, and so is every step here.
 
 ## What this does not show
 
@@ -99,7 +99,7 @@ index.html    the page you can click
 
 | What | Source | Terms |
 | --- | --- | --- |
-| Street scan and curb lines | [OpenStreet3D](https://openstreet3d.org), built by Cyvl and contributors | CC BY 4.0 |
+| LiDAR point cloud and curb lines | [OpenStreet3D](https://openstreet3d.org), built by Cyvl and contributors | CC BY 4.0 |
 | Ground heights, 10 m and 1 m | US Geological Survey 3D Elevation Program | Public domain |
 | Rain | [NOAA Atlas 14](https://hdsc.nws.noaa.gov/pfds/), Volume 10 | Public domain |
 | Building outlines | [City of Somerville](https://data.somervillema.gov/d/uzdd-gyjv) | Public domain |

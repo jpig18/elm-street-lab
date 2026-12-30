@@ -10,7 +10,7 @@ Simulations on one real street: Elm Street in Davis Square, Somerville, Massachu
 
 [![Simulated flooding in Davis Square](flood/media/share.jpg)](https://jpig18.github.io/elm-street-lab/flood/)
 
-**[Where the Rain Goes](flood/)**: the same cloudburst over Davis Square on two maps. The national elevation map misses 83% of the ground that floods on a street scan that can see the curbs. A simulation, not a measurement.
+**[Where the Rain Goes](flood/)**: the same cloudburst over Davis Square on two maps. The national elevation map misses 83% of the ground that floods on a LiDAR point cloud that can see the curbs. A simulation, not a measurement.
 
 [Play the storm](https://jpig18.github.io/elm-street-lab/flood/) · [Read how it works](flood/README.md) · [Every setting](flood/ASSUMPTIONS.md)
 

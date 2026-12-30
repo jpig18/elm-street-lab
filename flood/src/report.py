@@ -76,7 +76,7 @@ def chart():
     water = LinearSegmentedColormap.from_list("w", ["#cfe6f5", "#5aa7dd", "#1766c2", "#0b2f6b"]); ring = np.hypot(X, Y) < R; ink = ListedColormap(["#ededeb"]); wall = ListedColormap(["#c9c8c4"]); ext = (-HALF, HALF) * 2
     z = np.where(G["inside"], np.nan, G["scan"]); gy, gx = np.gradient(z, CELL); lines = np.where(ring & (np.hypot(gx, gy) > .28) & ~walls, 1., np.nan)
     A, B = TOP["map10"], TOP["scan"]; gap = np.full(X.shape, np.nan); a, b = (A > WET) & score, (B > WET) & score; gap[a & b] = 0; gap[b & ~a] = 1; gap[a & ~b] = 2
-    for i, (v, name, note) in enumerate(((A, "National map", f"Ground heights every 10 m. {q['flooded_m2_map']:,} m² flood."), (B, "Street scan", f"Curbs and gutters included. {q['flooded_m2_scan']:,} m² flood."), (gap, "The gap", "Where the two disagree"))):
+    for i, (v, name, note) in enumerate(((A, "National map", f"Ground heights every 10 m. {q['flooded_m2_map']:,} m² flood."), (B, "LiDAR point cloud", f"Curbs and gutters included. {q['flooded_m2_scan']:,} m² flood."), (gap, "The gap", "Where the two disagree"))):
         x = .045 + i * .3083; ax = fig.add_axes([x, .195, .2935, .5218]); ax.set_xlim(-R - .5, R + .5); ax.set_ylim(-R - .5, R + .5); ax.axis("off"); ax.imshow(np.where(ring, 1., np.nan), extent=ext, origin="lower", cmap=ink); ax.imshow(np.where(ring & walls, 1., np.nan), extent=ext, origin="lower", cmap=wall)
         if i < 2: im = ax.imshow(np.where(score & (v > WET), v * 100, np.nan), extent=ext, origin="lower", cmap=water, vmin=5, vmax=20, interpolation="nearest")
         else: ax.imshow(v, extent=ext, origin="lower", cmap=ListedColormap(["#5aa7dd", "#d81f54", "#f2a614"]), vmin=-.5, vmax=2.5, interpolation="nearest")
@@ -87,7 +87,7 @@ def chart():
     for col, t, w in (("#5aa7dd", "Both flood", .078), ("#d81f54", "The map misses it", .118), ("#f2a614", "Only on the map", 0)): fig.text(x, .143, "●", size=15, color=col, family="DejaVu Sans"); fig.text(x + .013, .144, t, size=14, color=SOFT); x += w
     fig.text(.045, .035, f"Seen from above, 100 m across. Deepest water at each spot in a 10-year, one-hour storm ({storm(10).sum() / 12:.0f} mm). Grey shapes are buildings.\nA simulation in ANUGA, not a measurement. 3D street: OpenStreet3D, built by Cyvl and contributors (CC BY 4.0).", size=12.5, color=SOFT, linespacing=1.6)
     fig.savefig(ROOT / "media/chart.png"); plt.close(fig)
-TITLE, SUBTITLE = "Same storm. Same street. Different puddles.", "Simulated rain in Davis Square, Somerville. The national map misses {missed_pct}% of the ground that floods on the street scan."
+TITLE, SUBTITLE = "Same storm. Same street. Different puddles.", "Simulated rain in Davis Square, Somerville. The national map misses {missed_pct}% of the ground that floods on the LiDAR scan."
 
 
 if __name__ == "__main__": main(); pack(); chart()

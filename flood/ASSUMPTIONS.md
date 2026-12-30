@@ -8,7 +8,7 @@ Every version uses the same rain, mesh, walls and roughness. Only the ground hei
 | --- | --- | --- |
 | National map | USGS 3DEP 1/3 arc-second, tile n43w072, 23 March 2026. About 10 m | [NOAA authors](https://doi.org/10.5194/hess-28-1287-2024) call 10 m "the current standard resolution" for the seamless national data |
 | Federal 1 m map | USGS 3DEP 1 m, `MA_CentralEastern_2021_B21` | The best federal map here |
-| Street scan | Ground points (kind 2) of OpenStreet3D's `davis-square` block, median on a 0.2 m grid, smoothed by 15 cm | |
+| LiDAR point cloud | Ground points (kind 2) of OpenStreet3D's `davis-square` block, median on a 0.2 m grid, smoothed by 15 cm | |
 | Lining them up | One constant for the whole scan, 7.929 m, the median difference from the 1 m map | The scan's zero isn't sea level. After that, half of the ground is within 2.0 cm of the 1 m map |
 | Cleaning | Scan points more than 30 cm off the 1 m map are dropped (doorsteps, wall feet, things behind glass). So are points 8 cm or more under everything around them, which are reflections under cars | A curb is about 15 cm, so curbs stay |
 | Gaps | Up to 1 m from a scan point, filled from its neighbours. Further, from the 1 m map. 9.7% of the counted ground was filled, 1.3% more than half a metre from a point | Filling every gap from the 1 m map instead is in the results |
