@@ -1,0 +1,14 @@
+mujoco==4.2.0
+stable-baselines3==2.9.2
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0+cpu
+gymnasium==1.4.0
+numba==0.68.1
+numpy==2.5.5
+scipy==1.18.1
+shapely==2.2.0
+trimesh==5.2.6
+mapbox-earcut==2.1.0
+pillow==13.0.0
+pyproj==3.8.0
+matplotlib==3.11.2
