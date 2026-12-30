@@ -1,0 +1,23 @@
+why,map,scan,flooded_means_cm,flooded_m2_map,flooded_m2_scan,missed_pct,false_pct,overlap_pct,typical_depth_gap_cm,sidewalk_flooded_m2_map,sidewalk_flooded_m2_scan,sidewalk_missed_pct,sidewalk_false_pct,road_flooded_m2_map,road_flooded_m2_scan,fronts_flooded_m2_map,fronts_flooded_m2_scan
+main,map10,scan,5.0,375,914,82.55,57.45,14.12,5.7,194,211,85.57,84.31,181,703,84,38
+main,map10,scan,3.0,1131,1412,58.66,48.4,29.79,3.9,450,375,60.61,67.14,681,1036,197,78
+main,map10,scan,7.5,180,514,89.95,71.26,8.05,7.8,108,100,91.08,91.77,72,415,53,14
+main,map10,scan,10.0,85,258,92.84,78.26,5.7,10.3,67,34,87.59,93.71,18,224,34,3
+main,map1,scan,5.0,831,914,31.22,24.39,56.29,2.5,219,211,41.14,43.19,612,703,59,38
+main,map1,scan,3.0,1363,1412,25.19,22.52,61.45,2.1,396,375,30.46,34.07,967,1036,119,78
+main,map1,scan,7.5,408,514,43.15,28.32,46.43,2.8,80,100,67.06,59.24,327,415,13,14
+main,map1,scan,10.0,196,258,48.52,32.12,41.4,3.1,27,34,77.42,71.32,169,224,9,3
+100-year storm,map10 100-year,scan 100-year,5.0,973,1371,58.1,40.98,32.45,5.3,437,350,56.3,64.94,537,1021,169,84
+noise: half the scan's points against the other half,halfA,halfB,5.0,922,924,8.53,8.32,84.46,0.6,213,213,11.32,11.27,709,711,36,39
+noise: gaps filled from the federal map,scanfill,scan,5.0,895,914,5.19,3.2,91.93,0.2,205,211,7.9,5.06,690,703,42,38
+"noise: finer mesh, scan",scan fine,scan,5.0,893,914,8.11,6.0,86.8,0.5,209,211,9.2,8.46,684,703,38,38
+"noise: finer mesh, national map",map10 fine,map10,5.0,362,375,5.62,2.2,92.41,0.2,190,194,4.82,2.43,172,181,83,84
+finer mesh,map10 fine,scan fine,5.0,362,893,84.86,62.62,12.07,5.8,190,209,87.68,86.39,172,684,83,38
+gaps filled from the federal map,map10,scanfill,5.0,375,895,81.89,56.76,14.63,5.6,194,205,82.96,82.03,181,690,84,42
+cause: the scan averaged to 1 m,scan1,scan,5.0,848,914,10.78,3.89,86.11,0.6,206,211,9.53,7.06,643,703,27,38
+cause: the scan averaged to 10 m,scan10,scan,5.0,326,914,84.06,55.39,13.31,5.5,163,211,83.39,78.41,164,703,61,38
+cause: national map plus the scan's fine shape,map10fine,scan,5.0,1066,914,13.85,26.16,66.01,2.1,297,211,25.89,47.25,769,703,100,38
+national map for the surroundings too,map10all,scan,5.0,582,914,73.78,58.8,19.08,5.2,273,211,76.19,81.55,309,703,110,38
+"rougher ground, Manning 0.03",map10 rough,scan rough,5.0,702,1085,68.5,51.28,23.65,5.2,288,242,70.18,74.92,414,843,134,47
+drains take 18 mm an hour everywhere,map10 drains,scan drains,5.0,222,739,91.88,72.97,6.66,5.9,137,163,92.91,91.57,85,576,69,27
+made-up catch basins every 30 m,map10 basins,scan basins,5.0,114,480,96.92,87.02,2.56,6.3,98,121,97.08,96.41,16,359,50,18

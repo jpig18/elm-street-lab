@@ -8,6 +8,12 @@ Simulations on one real street: Elm Street in Davis Square, Somerville, Massachu
 
 [Try it](https://jpig18.github.io/elm-street-lab/robot/) · [Read how it works](robot/README.md) · [Every setting](robot/ASSUMPTIONS.md)
 
+[![Simulated flooding in Davis Square](flood/media/share.jpg)](https://jpig18.github.io/elm-street-lab/flood/)
+
+**[Where the Rain Goes](flood/)**: the same cloudburst over Davis Square on two maps. The national elevation map misses 83% of the ground that floods on a street scan that can see the curbs. A simulation, not a measurement.
+
+[Play the storm](https://jpig18.github.io/elm-street-lab/flood/) · [Read how it works](flood/README.md) · [Every setting](flood/ASSUMPTIONS.md)
+
 `common/` is the street and the page parts. Python 3.12, no graphics card needed.
 
 ## Licence
@@ -17,6 +23,7 @@ The code is [MIT](LICENSE). The 3D street, buildings, trees and ground in `commo
 - **OpenStreet3D**, built by Cyvl and contributors, CC BY 4.0
 - **City of Somerville** building outlines, public domain
 - **US Geological Survey 3DEP** LiDAR, for heights and trees, public domain
+- **NOAA Atlas 14** rain tables and **USGS 3DEP** ground heights in `flood/data/`, public domain
 - **Inter**, the font in `common/inter.woff2`, SIL Open Font License 1.1
 
 Built by [John Pignato](https://github.com/jpig18).
