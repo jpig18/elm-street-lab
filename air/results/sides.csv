@@ -1,0 +1,87 @@
+case,source,wind_from,compass,share_of_year,angle_to_street_deg,stop_side,other_side,upwind_side,upwind_over_downwind
+main,lane,north-northwest,333.9,0.0547,0.0,4652,6818,none,
+main,lane,north,356.4,0.0427,22.5,1492,16655,other,11.17
+main,lane,north-northeast,18.9,0.0518,45.0,3714,16250,other,4.38
+main,lane,northeast,41.4,0.0337,67.5,7497,13929,other,1.86
+main,lane,east-northeast,63.9,0.047,90.0,4870,14783,other,3.04
+main,lane,east,86.4,0.0473,67.5,3373,10782,other,3.2
+main,lane,east-southeast,108.9,0.0688,45.0,3115,15702,other,5.04
+main,lane,southeast,131.4,0.0304,22.5,2195,10127,other,4.61
+main,lane,south-southeast,153.9,0.0233,0.0,4431,2760,none,
+main,lane,south,176.4,0.0374,22.5,8663,2297,stop,3.77
+main,lane,south-southwest,198.9,0.1155,45.0,10317,4944,stop,2.09
+main,lane,southwest,221.4,0.0932,67.5,17753,3225,stop,5.51
+main,lane,west-southwest,243.9,0.0532,90.0,19153,3802,stop,5.04
+main,lane,west,266.4,0.0743,67.5,13761,2491,stop,5.52
+main,lane,west-northwest,288.9,0.1507,45.0,17249,3058,stop,5.64
+main,lane,northwest,311.4,0.0759,22.5,9578,3078,stop,3.11
+main,bus,north-northwest,333.9,0.0547,0.0,8886,1891,none,
+main,bus,north,356.4,0.0427,22.5,1509,7695,other,5.1
+main,bus,north-northeast,18.9,0.0518,45.0,3838,3596,other,0.94
+main,bus,northeast,41.4,0.0337,67.5,3425,34489,other,10.07
+main,bus,east-northeast,63.9,0.047,90.0,5710,18732,other,3.28
+main,bus,east,86.4,0.0473,67.5,5478,3341,other,0.61
+main,bus,east-southeast,108.9,0.0688,45.0,6259,5360,other,0.86
+main,bus,southeast,131.4,0.0304,22.5,10805,2516,other,0.23
+main,bus,south-southeast,153.9,0.0233,0.0,8867,188,none,
+main,bus,south,176.4,0.0374,22.5,46310,606,stop,76.36
+main,bus,south-southwest,198.9,0.1155,45.0,95210,2953,stop,32.24
+main,bus,southwest,221.4,0.0932,67.5,63162,542,stop,116.45
+main,bus,west-southwest,243.9,0.0532,90.0,20793,1327,stop,15.66
+main,bus,west,266.4,0.0743,67.5,40809,1515,stop,26.94
+main,bus,west-northwest,288.9,0.1507,45.0,22290,1231,stop,18.11
+main,bus,northwest,311.4,0.0759,22.5,7999,2470,stop,3.24
+bus with its pipe on the roof,roof,north-northwest,333.9,0.0547,0.0,6678,1448,none,
+bus with its pipe on the roof,roof,north,356.4,0.0427,22.5,2270,2828,other,1.25
+bus with its pipe on the roof,roof,north-northeast,18.9,0.0518,45.0,4340,1659,other,0.38
+bus with its pipe on the roof,roof,northeast,41.4,0.0337,67.5,5036,18771,other,3.73
+bus with its pipe on the roof,roof,east-northeast,63.9,0.047,90.0,6688,5996,other,0.9
+bus with its pipe on the roof,roof,east,86.4,0.0473,67.5,5629,1404,other,0.25
+bus with its pipe on the roof,roof,east-southeast,108.9,0.0688,45.0,5171,3052,other,0.59
+bus with its pipe on the roof,roof,southeast,131.4,0.0304,22.5,6634,1709,other,0.26
+bus with its pipe on the roof,roof,south-southeast,153.9,0.0233,0.0,7406,331,none,
+bus with its pipe on the roof,roof,south,176.4,0.0374,22.5,12796,1135,stop,11.27
+bus with its pipe on the roof,roof,south-southwest,198.9,0.1155,45.0,8958,3442,stop,2.6
+bus with its pipe on the roof,roof,southwest,221.4,0.0932,67.5,2159,408,stop,5.29
+bus with its pipe on the roof,roof,west-southwest,243.9,0.0532,90.0,4965,1297,stop,3.83
+bus with its pipe on the roof,roof,west,266.4,0.0743,67.5,14706,1539,stop,9.55
+bus with its pipe on the roof,roof,west-northwest,288.9,0.1507,45.0,8297,1177,stop,7.05
+bus with its pipe on the roof,roof,northwest,311.4,0.0759,22.5,4882,1725,stop,2.83
+faster mixing,lane_sct03,north-northwest,333.9,0.0547,0.0,3597,4920,none,
+faster mixing,lane_sct03,north,356.4,0.0427,22.5,1836,11813,other,6.43
+faster mixing,lane_sct03,north-northeast,18.9,0.0518,45.0,2773,10874,other,3.92
+faster mixing,lane_sct03,northeast,41.4,0.0337,67.5,5481,10097,other,1.84
+faster mixing,lane_sct03,east-northeast,63.9,0.047,90.0,4049,9745,other,2.41
+faster mixing,lane_sct03,east,86.4,0.0473,67.5,3369,8181,other,2.43
+faster mixing,lane_sct03,east-southeast,108.9,0.0688,45.0,2797,10916,other,3.9
+faster mixing,lane_sct03,southeast,131.4,0.0304,22.5,1992,7195,other,3.61
+faster mixing,lane_sct03,south-southeast,153.9,0.0233,0.0,3149,3135,none,
+faster mixing,lane_sct03,south,176.4,0.0374,22.5,5799,2904,stop,2.0
+faster mixing,lane_sct03,south-southwest,198.9,0.1155,45.0,7356,3884,stop,1.89
+faster mixing,lane_sct03,southwest,221.4,0.0932,67.5,12946,2895,stop,4.47
+faster mixing,lane_sct03,west-southwest,243.9,0.0532,90.0,12537,3388,stop,3.7
+faster mixing,lane_sct03,west,266.4,0.0743,67.5,10052,2438,stop,4.12
+faster mixing,lane_sct03,west-northwest,288.9,0.1507,45.0,11373,3110,stop,3.66
+faster mixing,lane_sct03,northwest,311.4,0.0759,22.5,6354,3140,stop,2.02
+slower mixing,lane_sct09,north-northwest,333.9,0.0547,0.0,6034,9773,none,
+slower mixing,lane_sct09,north,356.4,0.0427,22.5,916,22470,other,24.53
+slower mixing,lane_sct09,north-northeast,18.9,0.0518,45.0,5471,25285,other,4.62
+slower mixing,lane_sct09,northeast,41.4,0.0337,67.5,10192,18159,other,1.78
+slower mixing,lane_sct09,east-northeast,63.9,0.047,90.0,5998,21382,other,3.56
+slower mixing,lane_sct09,east,86.4,0.0473,67.5,2907,13647,other,4.69
+slower mixing,lane_sct09,east-southeast,108.9,0.0688,45.0,3567,21936,other,6.15
+slower mixing,lane_sct09,southeast,131.4,0.0304,22.5,2362,14879,other,6.3
+slower mixing,lane_sct09,south-southeast,153.9,0.0233,0.0,7245,2353,none,
+slower mixing,lane_sct09,south,176.4,0.0374,22.5,13191,1314,stop,10.04
+slower mixing,lane_sct09,south-southwest,198.9,0.1155,45.0,13790,6645,stop,2.08
+slower mixing,lane_sct09,southwest,221.4,0.0932,67.5,22789,3546,stop,6.43
+slower mixing,lane_sct09,west-southwest,243.9,0.0532,90.0,27161,4221,stop,6.43
+slower mixing,lane_sct09,west,266.4,0.0743,67.5,18234,2563,stop,7.11
+slower mixing,lane_sct09,west-northwest,288.9,0.1507,45.0,24310,2791,stop,8.71
+slower mixing,lane_sct09,northwest,311.4,0.0759,22.5,14266,3001,stop,4.75
+coarse mesh,lane,west-northwest,288.9,0.1507,45.0,18691,3248,stop,5.76
+coarse mesh,bus,west-northwest,288.9,0.1507,45.0,23562,1478,stop,15.94
+fine mesh,lane,west-northwest,288.9,0.1507,45.0,8820,3360,stop,2.62
+fine mesh,bus,west-northwest,288.9,0.1507,45.0,14520,2201,stop,6.6
+fine mesh,lane,east-southeast,108.9,0.0688,45.0,2433,8823,other,3.63
+fine mesh,bus,east-southeast,108.9,0.0688,45.0,5500,3419,other,0.62

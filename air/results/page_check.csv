@@ -1,0 +1,113 @@
+wind_from,wind,engine,sidewalk_openfoam,sidewalk_page,within_2x_pct,rank_match,stop_over_other_openfoam,stop_over_other_page
+north-northwest,simulated,lane,5954,5266,99,0.99,0.69,0.63
+north-northwest,simulated,bus,5106,4064,99,0.72,4.66,3.93
+north,simulated,lane,9849,8520,99,0.98,0.09,0.11
+north,simulated,bus,5043,4449,100,0.75,0.2,0.23
+north,simulated,van_stop_west,32513,31157,99,0.62,2849.21,4599.26
+north,simulated,van_stop_east,11561,9933,92,0.95,0.75,0.76
+north,simulated,van_other_west,7968,7225,100,0.76,0.1,0.11
+north,simulated,van_other_east,29078,26486,99,0.95,0.01,0.0
+north-northeast,simulated,lane,10715,8698,98,0.99,0.23,0.26
+north-northeast,simulated,bus,3995,3109,96,0.86,1.19,1.44
+northeast,simulated,lane,11073,8653,93,0.94,0.54,0.62
+northeast,simulated,bus,20338,14114,86,0.94,0.1,0.08
+northeast,simulated,van_stop_west,8661,7840,100,0.73,20.83,29.79
+northeast,simulated,van_stop_east,6436,7200,100,0.75,35.42,111.14
+northeast,simulated,van_other_west,15459,13551,100,0.91,0.12,0.14
+northeast,simulated,van_other_east,14189,8624,83,0.65,0.3,0.18
+east-northeast,simulated,lane,10362,7576,95,0.97,0.33,0.43
+east-northeast,simulated,bus,12944,8155,90,0.85,0.31,0.47
+east,simulated,lane,7663,5790,96,0.97,0.31,0.37
+east,simulated,bus,4724,3561,90,0.86,1.66,2.11
+east,simulated,van_stop_west,18330,15097,90,0.92,3.51,5.31
+east,simulated,van_stop_east,10179,8923,96,0.55,29.65,51.64
+east,simulated,van_other_west,19078,15669,90,0.96,0.08,0.08
+east,simulated,van_other_east,18515,14222,96,0.6,0.03,0.01
+east-southeast,simulated,lane,10127,7990,99,0.98,0.2,0.24
+east-southeast,simulated,bus,6099,4812,95,0.88,1.25,1.7
+southeast,simulated,lane,6656,5044,98,1.0,0.22,0.29
+southeast,simulated,bus,6749,5801,94,0.86,4.66,7.5
+southeast,simulated,van_stop_west,23895,22768,100,0.93,17.92,41.29
+southeast,simulated,van_stop_east,2712,2326,93,0.33,0.5,0.61
+southeast,simulated,van_other_west,16881,14471,93,0.95,0.09,0.11
+southeast,simulated,van_other_east,46074,35239,96,0.36,0.0,0.0
+south-southeast,simulated,lane,3658,3338,100,1.0,1.51,1.58
+south-southeast,simulated,bus,4683,4682,100,0.84,48.72,65.24
+south,simulated,lane,5241,4116,96,0.94,3.68,3.01
+south,simulated,bus,20862,16749,94,0.91,73.08,104.01
+south,simulated,van_stop_west,74324,43006,88,0.7,52.62,266.63
+south,simulated,van_stop_east,9031,9086,100,-0.1,550.32,521.62
+south,simulated,van_other_west,9332,7969,89,0.95,0.9,0.68
+south,simulated,van_other_east,1560,811,91,0.18,0.14,0.16
+south-southwest,simulated,lane,7405,5995,99,0.97,2.08,1.75
+south-southwest,simulated,bus,45066,38879,100,0.94,32.59,50.06
+southwest,simulated,lane,9813,7801,97,0.97,5.44,4.22
+southwest,simulated,bus,28739,24485,97,0.86,114.75,218.64
+southwest,simulated,van_stop_west,32305,24319,94,0.62,20.72,21.03
+southwest,simulated,van_stop_east,5597,6409,100,0.5,130.25,200.55
+southwest,simulated,van_other_west,7983,5598,96,0.57,3.83,2.42
+southwest,simulated,van_other_east,3889,3576,100,0.4,10.68,8.63
+west-southwest,simulated,lane,10787,8132,96,0.97,4.98,3.96
+west-southwest,simulated,bus,10105,10456,87,0.71,15.57,29.49
+west,simulated,lane,7595,6582,96,0.98,5.47,4.87
+west,simulated,bus,19081,15108,98,0.81,26.42,23.06
+west,simulated,van_stop_west,34028,33572,100,0.57,1189.11,1371.3
+west,simulated,van_stop_east,16342,13422,100,0.91,5.63,7.88
+west,simulated,van_other_west,6118,5347,100,0.72,1.94,1.31
+west,simulated,van_other_east,6646,6073,93,0.97,1.62,1.57
+west-northwest,simulated,lane,9513,7818,99,0.99,5.54,4.71
+west-northwest,simulated,bus,10837,8909,91,0.76,18.04,21.76
+northwest,simulated,lane,6170,5318,99,0.99,3.04,2.62
+northwest,simulated,bus,5101,3634,96,0.67,3.24,2.81
+northwest,simulated,van_stop_west,30894,29533,98,0.78,42.58,77.54
+northwest,simulated,van_stop_east,16239,14208,100,0.93,22.61,28.89
+northwest,simulated,van_other_west,8562,7107,99,0.74,3.35,2.62
+northwest,simulated,van_other_east,5666,4768,87,0.97,1.99,1.56
+north,mixed from neighbours 45 degrees apart,lane,9849,6875,65,0.89,0.09,0.41
+north,mixed from neighbours 45 degrees apart,bus,5043,3880,64,0.75,0.2,2.85
+north,mixed from neighbours 45 degrees apart,van_stop_west,32513,13566,87,0.65,2849.21,49.6
+north,mixed from neighbours 45 degrees apart,van_stop_east,11561,7068,61,0.9,0.75,1.77
+north,mixed from neighbours 45 degrees apart,van_other_west,7968,7633,81,0.77,0.1,0.32
+north,mixed from neighbours 45 degrees apart,van_other_east,29078,17277,79,0.85,0.01,0.02
+northeast,mixed from neighbours 45 degrees apart,lane,11073,8290,62,0.49,0.54,0.29
+northeast,mixed from neighbours 45 degrees apart,bus,20338,5134,62,0.46,0.1,0.21
+northeast,mixed from neighbours 45 degrees apart,van_stop_west,8661,8158,77,0.48,20.83,14.05
+northeast,mixed from neighbours 45 degrees apart,van_stop_east,6436,8633,78,0.56,35.42,7.01
+northeast,mixed from neighbours 45 degrees apart,van_other_west,15459,14635,72,0.55,0.12,0.08
+northeast,mixed from neighbours 45 degrees apart,van_other_east,14189,9914,67,0.28,0.3,0.07
+east,mixed from neighbours 45 degrees apart,lane,7663,6720,80,0.87,0.31,0.29
+east,mixed from neighbours 45 degrees apart,bus,4724,5589,91,0.84,1.66,1.24
+east,mixed from neighbours 45 degrees apart,van_stop_west,18330,16740,83,0.91,3.51,9.27
+east,mixed from neighbours 45 degrees apart,van_stop_east,10179,3629,87,0.42,29.65,4.58
+east,mixed from neighbours 45 degrees apart,van_other_west,19078,17216,92,0.93,0.08,0.1
+east,mixed from neighbours 45 degrees apart,van_other_east,18515,4423,87,0.24,0.03,0.03
+southeast,mixed from neighbours 45 degrees apart,lane,6656,5966,79,0.95,0.22,0.32
+southeast,mixed from neighbours 45 degrees apart,bus,6749,5539,92,0.85,4.66,7.76
+southeast,mixed from neighbours 45 degrees apart,van_stop_west,23895,32821,84,0.84,17.92,52.0
+southeast,mixed from neighbours 45 degrees apart,van_stop_east,2712,3026,83,0.1,0.5,5.47
+southeast,mixed from neighbours 45 degrees apart,van_other_west,16881,20035,93,0.97,0.09,0.06
+southeast,mixed from neighbours 45 degrees apart,van_other_east,46074,36985,96,0.33,0.0,0.0
+south,mixed from neighbours 45 degrees apart,lane,5241,3913,82,0.82,3.68,2.05
+south,mixed from neighbours 45 degrees apart,bus,20862,19741,91,0.87,73.08,114.67
+south,mixed from neighbours 45 degrees apart,van_stop_west,74324,32629,91,0.79,52.62,85.67
+south,mixed from neighbours 45 degrees apart,van_stop_east,9031,4640,97,-0.07,550.32,567.96
+south,mixed from neighbours 45 degrees apart,van_other_west,9332,9888,81,0.87,0.9,0.36
+south,mixed from neighbours 45 degrees apart,van_other_east,1560,750,91,0.23,0.14,0.46
+southwest,mixed from neighbours 45 degrees apart,lane,9813,5961,81,0.79,5.44,1.82
+southwest,mixed from neighbours 45 degrees apart,bus,28739,22805,95,0.65,114.75,53.66
+southwest,mixed from neighbours 45 degrees apart,van_stop_west,32305,36495,87,0.41,20.72,70.56
+southwest,mixed from neighbours 45 degrees apart,van_stop_east,5597,9830,89,0.69,130.25,42.51
+southwest,mixed from neighbours 45 degrees apart,van_other_west,7983,5200,81,0.49,3.83,0.5
+southwest,mixed from neighbours 45 degrees apart,van_other_east,3889,4864,82,0.82,10.68,4.03
+west,mixed from neighbours 45 degrees apart,lane,7595,8476,95,0.97,5.47,4.37
+west,mixed from neighbours 45 degrees apart,bus,19081,9066,79,0.73,26.42,24.94
+west,mixed from neighbours 45 degrees apart,van_stop_west,34028,39716,88,0.6,1189.11,40.2
+west,mixed from neighbours 45 degrees apart,van_stop_east,16342,14875,98,0.9,5.63,8.56
+west,mixed from neighbours 45 degrees apart,van_other_west,6118,5581,86,0.73,1.94,1.0
+west,mixed from neighbours 45 degrees apart,van_other_east,6646,8180,80,0.85,1.62,2.02
+northwest,mixed from neighbours 45 degrees apart,lane,6170,5755,75,0.9,3.04,2.18
+northwest,mixed from neighbours 45 degrees apart,bus,5101,5961,94,0.78,3.24,6.14
+northwest,mixed from neighbours 45 degrees apart,van_stop_west,30894,30400,82,0.76,42.58,72.8
+northwest,mixed from neighbours 45 degrees apart,van_stop_east,16239,13610,87,0.94,22.61,11.98
+northwest,mixed from neighbours 45 degrees apart,van_other_west,8562,5394,82,0.7,3.35,0.73
+northwest,mixed from neighbours 45 degrees apart,van_other_east,5666,5686,66,0.92,1.99,0.58

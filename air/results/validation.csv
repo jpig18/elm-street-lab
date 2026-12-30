@@ -1,0 +1,10 @@
+wind_deg,trees,wall,tunnel,model,within_2x_pct,correlation,tunnel_change_from_trees_pct,model_change_from_trees_pct
+90,no trees,upwind building,19.7,31.4,83,0.84,0,0
+90,no trees,downwind building,5.3,11.8,52,0.92,0,0
+90,no trees,both,12.5,21.6,68,0.86,0,0
+90,light trees,upwind building,29.0,42.3,83,0.91,47,35
+90,light trees,downwind building,3.3,8.8,42,0.93,-38,-25
+90,light trees,both,16.2,25.6,63,0.9,30,19
+90,dense trees,upwind building,32.7,45.8,85,0.88,66,46
+90,dense trees,downwind building,2.7,8.1,38,0.92,-49,-31
+90,dense trees,both,17.7,26.9,61,0.89,42,25

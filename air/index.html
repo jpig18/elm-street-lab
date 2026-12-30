@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where the Exhaust Goes</title>
+<meta name="description" content="Turn the wind, park a van, and see who breathes the exhaust on a real street.">
+<meta property="og:title" content="Where the Exhaust Goes"><meta property="og:image" content="https://jpig18.github.io/elm-street-lab/air/media/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="../common/page.css">
+<style>
+.dial { display: flex; align-items: center; gap: 14px; margin: 4px 0 6px } .dial svg { flex: none; width: 124px; height: 124px; touch-action: none; cursor: grab; border-radius: 50% } .dial svg:active { cursor: grabbing } .dial p { margin: 0; font-size: 13px } .dial b { display: block; color: #111; font-size: 15px; line-height: 1.25; margin-bottom: 4px } .dial text { font: 600 10px Inter, system-ui, sans-serif; fill: #777; text-anchor: middle; pointer-events: none }
+.actions > .row { margin-top: 10px } .bars { margin-top: 10px; font-size: 13px } .bars div { display: flex; align-items: center; gap: 10px; margin-top: 5px } .bars span { width: 92px; color: #555 } .bars i { flex: 1; height: 10px; border-radius: 5px; background: #f0f0ee; overflow: hidden } .bars b { display: block; height: 100%; width: 0; border-radius: 5px; background: #9c2c8c; transition: width .25s }
+aside > output { min-height: 3.9em }
+@media (max-width: 600px) { .dial { float: left; margin: 0 12px 4px 0 } .dial svg { width: 112px; height: 112px } .dial p { display: none } label.slide { overflow: hidden; margin: 0 } .actions > .row { margin: 4px 0 } .actions > .row button { padding: 5px 2px } button.go { width: calc(100% - 124px); margin: 0; padding: 7px } .bars { clear: both; margin-top: 0; padding-top: 4px } .bars div { margin-top: 3px } aside > output { min-height: 2.9em; margin-top: 8px; font-size: 14px } aside h1 { font-size: 16px } }
+</style>
+<body><script type="module" src="index.js"></script></body>
+</html>
