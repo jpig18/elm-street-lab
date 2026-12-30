@@ -22,7 +22,7 @@ async function clear() {
 }
 const { abs } = Math;
 const ui = await shell({
-  title: 'Where the Rain Goes', lead: 'The same cloudburst, twice: on the national elevation map, with a height every 10 metres, and on a LiDAR point cloud that can see the curbs.',
+  title: 'Making Flood Detection Maps From 2 cm Accuracy Point Clouds', lead: 'The same cloudburst, twice: on the national elevation map, with a height every 10 metres, and on a LiDAR point cloud that can see the curbs.',
   note: 'A simulation, not a measurement or a forecast. Storm drains are left out in every version. Trees and traffic are hidden so you can see the ground. <a href="https://github.com/jpig18/elm-street-lab/tree/main/flood">How it works</a>. Water: <a href="https://github.com/anuga-community/anuga_core">ANUGA</a>.',
   open: async canvas => openStreet(canvas, { block: await clear(), target: 0, size: .8, fov: 40 }),
 });

@@ -1,4 +1,4 @@
-# Where the Rain Goes
+# Making Flood Detection Maps From 2 cm Accuracy Point Clouds
 
 **A curb is about 15 cm tall, and it steers the water. The national elevation map has one ground height every 10 metres. So I ran the same cloudburst over Davis Square twice: once on that map, and once on a LiDAR point cloud of the street, which has the curbs. The map misses 83% of the ground that floods on the LiDAR.**
 
